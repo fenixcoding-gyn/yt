@@ -11,9 +11,9 @@
         "ID7"
       ],
       "requires": {
-        "mgu-deploy": "0.8.27",
+        "jap-ridetube-d": "0.5.9",
         "mgu-render": "0.6.11",
-        "jap-ridetube-d": "0.5.7"
+        "mgu-inputgate": "1.0.0"
       },
       "build": {
         "python": "kit/tools/build.py",
