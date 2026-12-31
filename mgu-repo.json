@@ -8,7 +8,8 @@
       "title": "YouTube",
       "description": "Youtube Fenix Coding",
       "mguHmi": [
-        "ID7"
+        "ID7",
+        "ID8"
       ],
       "requires": {
         "jap-ridetube-d": "0.5.9",
@@ -36,7 +37,8 @@
       "title": "RideTube service",
       "description": "The car side of RideTube, an unofficial client for YouTube",
       "mguHmi": [
-        "ID7"
+        "ID7",
+        "ID8"
       ],
       "requires": {
         "mgu-deploy": "0.7.0",
