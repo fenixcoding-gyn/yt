@@ -19,7 +19,7 @@ release. For a private repository, list the assets' API URLs instead (docs/PUBLI
 import argparse, gzip, hashlib, io, json, os, re, shutil, sys, tarfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = 'JustAnotherPU/ridetube'
+REPO = 'fenixcoding-gyn/yt'
 APP = 'jap_ridetube'
 TOOLS = ('jap-ridetube-d', 'mgu-render-id7-touch')
 OPTIONAL = ('mgu-render-id7-touch',)   # offered beside RideTube, never required (RideTube adapts without it)
@@ -28,7 +28,7 @@ NODE22 = {'version': '22.23.4', 'size': 49203293, 'sha256': 'c62a8e2a3803b858b4d
           'url': 'https://github.com/JustAnotherPU/mgu-apps/releases/download/catalog/jap-node22%4022.23.4.tgz'}
 NODE22_ENTRY = {'id': 'jap-node22', 'kind': 'tool', 'title': 'Node.js 22',
                 'description': "Node.js 22 LTS for the background services of Moonride and RideTube (BMW's apps keep the system Node 8)",
-                'requires': {'mgu-deploy': '0.7.0'}, 'uninstallable': True, 'mguHmi': ['ID7'], 'optional': True}
+                'requires': {'mgu-deploy': '0.7.0'}, 'uninstallable': True, 'mguHmi': ['ID7', 'ID8'], 'optional': True}
 
 
 def sha256(path):
@@ -126,12 +126,12 @@ def main():
         'id': APP, 'kind': 'app', 'title': app['title'], 'description': app['description'], 'version': app['version'],
         'artifact': artifact(os.path.join(out, os.path.basename(pkg)), a.base),
         'requires': {'jap-ridetube-d': tools['jap-ridetube-d']['version'], 'mgu-render': '0.6.11', 'mgu-inputgate': '1.0.0'},
-        'uninstallable': True, 'mguHmi': ['ID7'], 'icon': icon, 'iconSha256': sha256(os.path.join(out, icon)),
+        'uninstallable': True, 'mguHmi': ['ID7', 'ID8'], 'icon': icon, 'iconSha256': sha256(os.path.join(out, icon)),
     }]
     for t, c in tools.items():
         e = {'id': t, 'kind': 'tool', 'title': c['title'], 'description': c['description'], 'version': c['version'],
              'artifact': artifact(os.path.join(out, '%s@%s.tgz' % (t, c['version'])), a.base),
-             'requires': c.get('requires', {}), 'uninstallable': bool(c.get('uninstallable')), 'mguHmi': c.get('mguHmi', ['ID7'])}
+             'requires': c.get('requires', {}), 'uninstallable': bool(c.get('uninstallable')), 'mguHmi': c.get('mguHmi', ['ID7', 'ID8'])}
         if t in OPTIONAL:
             e['optional'] = True
         comps.append(e)
